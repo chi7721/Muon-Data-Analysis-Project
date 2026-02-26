@@ -1,5 +1,5 @@
 import pandas as pd
-
+# Parse function
 def parse_muon_file(filename):
     data_started = False
     counts = []
@@ -8,6 +8,7 @@ def parse_muon_file(filename):
     months = []
     days = []
     hours = []
+    # Iterate over lines in file
     with open(filename) as f:
         for line in f:
             if '******************************************' in line:

@@ -1,13 +1,9 @@
+import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_absolute_error, r2_score
 from parse_data import parse_muon_file
-"""
-Collect Data
-Train
-Predict Output
-Calculate percent error
-"""
+# Organize data
 df_nc = parse_muon_file('Nagoya2025_NC_v1.txt')
 df_cp = parse_muon_file('Nagoya2025_CP_v1.txt')
 df_period1_nc = df_nc[(df_nc['month'] < 7) | ((df_nc['month'] == 7) & (df_nc['day'] < 15))]
@@ -31,3 +27,11 @@ percent_error = (mean_error / y_test.mean()) * 100
 print(f"Mean Absolute Error: {mean_error:.2f}")
 print(f"R squared score: {r2:.4f}")
 print(f"Percent Error: {percent_error:.2f}%")
+# Apply model
+x_period1_nc = df_period1_nc[['pressure', 'hour']].values
+predictions = model.predict(x_period1_nc)
+# Set values
+df_period1_nc['corrected_count'] = predictions
+df_period2_cp['corrected_count'] = df_period2_cp['count']
+df_final = pd.concat([df_period1_nc, df_period2_cp], ignore_index = True)
+print(len(df_final))
