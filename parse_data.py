@@ -32,10 +32,3 @@ def parse_muon_file(filename):
         'pressure': pressures
     })
     return df
-
-
-df_nc = parse_muon_file('Nagoya2025_NC_v1.txt')
-df_cp = parse_muon_file('Nagoya2025_CP_v1.txt')
-df_period1_nc = df_nc[(df_nc['month'] < 7) | ((df_nc['month'] == 7) & (df_nc['day'] < 15))]
-df_period2_nc = df_nc[(df_nc['month'] > 7) | ((df_nc['month'] == 7) & (df_nc['day'] >= 15))]
-df_period2_cp = df_cp[(df_cp['month'] > 7) | ((df_cp['month'] == 7) & (df_cp['day'] >= 15))]
