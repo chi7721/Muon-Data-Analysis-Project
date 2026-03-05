@@ -1,5 +1,5 @@
 import pandas as pd
-# Parse function
+# Parse function, obtains uncorrected data file as input
 def parse_muon_file(filename):
     data_started = False
     counts = []
@@ -32,4 +32,5 @@ def parse_muon_file(filename):
         'count': counts,
         'pressure': pressures
     })
+    #Returns pandas dataframe from the file
     return df
